@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Portfolio | John Raperap</title>
+
+  <!-- Fonts & icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style> 
+    
+    .avatar-btn {
+     transform: translate(0px, -5px); h-v;
+     width: 40px;
+     height: 40px;
+     border-radius: 50%;
+     border: none;
+     background: #ebe7e0; 
+     color: #3a3a3a;       
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     cursor: pointer;
+    }
+    .avatar-btn:hover { 
+      background: #ddd8cf; 
+    }
+    body {
+      margin: 0;
+      padding-top: 60px;
+      font-family: "Poppins", sans-serif;
+    }
+    section {
+      position: relative;
+      z-index: 1; /* keeps content above the particles background */
+      min-height: 100vh;
+      padding: 40px 10%;
+      box-sizing: border-box;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      padding: 0 10%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+    .nav-text h1 {
+      transform: translate(30px, 0px); h-v;
+      font-size: 30px; 
+      font-family: Ink Free;
+    .folder-icon {
+      transform: translate(0px, 5px); h-v;
+      width: 28px;
+      height: 28px;
+    }}
+    .nav-links {
+      display: flex; transform: translate(115px, 5px); h-v;
+      gap: 32px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: #111; 
+      text-decoration: none;
+      font-weight: 500;
+      padding-bottom: 6px;
+    }
+    .nav-text h1:hover,
+    .nav-text h1.active {
+      color: #ff8c00;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #1a1adb;
+      border-bottom: 2px solid #1a1adb;
+    }
+     html {
+     font-size: 100%;
+    }
+    .content {
+      width: 100%;
+      max-width: 900px;
+      text-align: center;
+    }
+    #particles-js {
+      position: fixed;
+      inset: 0;
+      background-color: #f7f7f7;
+      z-index: 0;
+    }
+    .hero {
+      display: flex;
+      align-items: center; 
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .hero-text h1 {
+      font-size: 45px; transform: translate(40px, -30px); h-v;
+      font-family: Ink Free;
+    }
+    .hero-text h2 {
+      font-size: 45px; transform: translate(40px, -25px); h-v;
+      font-family: Ink Free;
+    }
+    .hero-text span {
+      color: #ff7a00;
+    }
+    .hero-text h4 {
+      font-weight: 500; transform: translate(40px, -50px); h-v;
+      font-family:comic sans ms; font-size: 18px;
+    }
+    .hero-text h3 {
+      font-weight: 500; transform: translate(38px, 130px); h-v;
+      font-family:comic sans ms; font-size: 18px;
+    }
+    .hero-img img {
+      transform: translate(-20px, -40px); h-v;
+      display: block;
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #ffd400; 
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .btn {
+      display: inline-flex; 
+      align-items: center;
+      gap: 10px; transform: translate(40px, -100px); h-v;
+      padding: 14px 32px;
+      background-color: #4D4DFF;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background-color 0s;
+      box-shadow: 0 12px 25px -5px rgba(11, 11, 143, 0.5);1D4ED8
+    }
+    .btn:hover {
+      background-color: #0000CD;
+    }
+    @media (max-width: 800px) {
+      .nav-links { gap: 14px; font-size: 0.85rem; }
+      .hero { flex-direction: column-reverse; text-align: center; }
+      .hero-text h1 { font-size: 36px; }
+      .hero-img img { width: 240px; height: 240px; }
+    }
+    .btn-outline {
+     padding: 14px 32px; transform: translate(50px, -100px); h-v;
+     font-size: 16px;
+     font-weight: 600;
+     color: #ff8c00;             
+     background: transparent;
+     border: 2px solid #ff8c00; 
+     border-radius: 8px;
+     cursor: pointer;
+     transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+     background: #ff8c00;  
+     color: #fff;   
+     box-shadow: 0 0 12px rgba(0, 188, 212, 0.6);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background -->
+  <div id="particles-js"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    
+    <div class="nav-text">
+    <h1><svg class="folder-icon" viewBox="0 0 220 220" fill="none"
+       stroke="#ff8c00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+       xmlns="http://www.w3.org/2000/svg">
+    <circle cx="110" cy="110" r="98"/>
+    <path d="M64 148 V80 a8 8 0 0 1 8 -8 h22 l10 14 h46 a8 8 0 0 1 8 8 v8"/>
+    <path d="M84 104 H164 Q172 104 170 112 L158 148 Q156 154 150 154 H70 Q64 154 66 148 L78 110 Q80 104 86 104 Z"/>
+    </svg> PROJECT PORTFOLIO</h1>
+     </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#teacher" class="active" onclick="alert('Ms. Jecelyn Mae Baluro')">Teacher</a></li>
+        <li><a href="#course" onclick="alert('Bachelor of Science in Information Technology')">Course</a></li>
+        <li><a href="#subject" onclick="alert('Introduction to Computing')">Subject</a></li>
+        <li><a href="#year&section" onclick="alert('1D')">Year & Section</a></li>
+        <li><a href="#s/y" onclick="alert('2026 to 2027')">School Year</a></li>
+        <button class="avatar-btn" onclick="alert('John F. Raperap\nLibmanan Camarines Sur')" aria-label="Account">
+       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round">
+       <circle cx="12" cy="8" r="4"/>
+       <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+       </svg></button>
+      </ul>
+      
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home / Hero -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1>Hi There,<br>Welcome to my Portfolio</h1>
+        <h2>I'm <span>John Raperap</span></h2>
+        <h4>Student of CBSUA-Sipocot, College of Information Technology</h4>
+        <h3>This project is submmited to <span> Ms. Jecelyn Mae Baluro</span></h3>
+        <a href="https://johnraperap.github.io/E-Portfolio/page2.html" class="btn" target="_blank" rel="noopener">Visit Here</a>
+        <button class="btn-outline" onclick="alert('Hello po. Have a good day!')">Click Me</button>
+      </div>
+
+      <div class="hero-img">
+        <img src="https://lh3.googleusercontent.com/d/1jufmA9qNRTymDYwbhPWr9Nl-Lm2Yl_md" alt="My photo">
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 60, density: { enable: true, value_area: 800 } },
+        color: { value: "#555555" },
+        shape: { type: "circle" },
+        opacity: { value: 0.6 },
+        size: { value: 4, random: true },
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: "#999999",
+          opacity: 0.4,
+          width: 1
+        },
+        move: { enable: true, speed: 2 }
+      },
+      interactivity: {
+        events: {
+          onhover: { enable: true, mode: "grab" },
+          onclick: { enable: true, mode: "push" }
+        }
+      },
+      retina_detect: true
+    });
+  </script>
+</body>
+</html>
