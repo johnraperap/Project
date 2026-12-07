@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My School Works</title>
+
+<style>
+  :root { color-scheme:light; --bg:#eaf0fe; --card:#fff; --text:#10242f; --main:#416ff4; --hover:#ff8c00; --line:#eef1f6; }
+
+  * { box-sizing:border-box; }
+
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         padding:24px 16px; background:var(--bg); color:var(--text);
+         font-family:"Poppins","Segoe UI", Arial, sans-serif; position:relative; isolation:isolate; }
+
+  /* Particle animation stays behind the page content and never blocks clicks. */
+  #particles-js { position:fixed; inset:0; width:100%; height:100%;
+                  z-index:-1; pointer-events:none; }
+
+  .folder { position:relative; z-index:1; }
+
+  /* The rectangle folder */
+  .folder { width:100%; max-width:1000px; min-height:560px; background:var(--card);
+            border-radius:20px; box-shadow:0 20px 60px rgba(65,111,244,.18);
+            padding:56px 32px; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; }
+
+  h1 { margin:0 0 28px; font-size:clamp(1.8rem, 5vw, 2.6rem); font-weight:700; }
+
+  .tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+  button { padding:12px 32px; font-family:inherit; font-size:1rem; font-weight:600; border:0;
+           border-radius:8px; background:var(--main); color:#fff; cursor:pointer; transition:.2s; }
+  button:hover, button.active { background:var(--hover); color:#111; }
+  button:hover { transform:translateY(-3px); }
+  button:focus-visible, .list a:focus-visible { outline:3px solid var(--text); outline-offset:2px; }
+
+  .list { display:none; width:100%; max-width:420px; margin:28px auto 0; }
+  .list.show { display:block; }
+  .list a { display:block; margin:10px 0; padding:14px; border-radius:8px; background:var(--bg);
+            color:var(--text); text-decoration:none; transition:.2s; }
+  .list a:hover { background:var(--hover); color:#111; transform:scale(1.03); }
+
+</style>
+</head>
+<body>
+
+  <div id="particles-js" aria-hidden="true"></div>
+
+  <main class="folder">
+    <h1>My School Works</h1>
+
+    <div class="tabs">
+      <button onclick="openList('activity', this)">Activity</button>
+      <button onclick="openList('quizzes', this)">Quizzes</button>
+      <button onclick="openList('exam', this)">Exam</button>
+    </div>
+
+    <div class="list" id="activity">
+      <a href="https://drive.google.com/file/d/1fFZFStYCE8jfySLA3OPK4QdIPU2COYjJ/view?usp=drive_link" target="_blank">Activity 1</a>
+      <a href="https://drive.google.com/file/d/1GdDSw2LG9fg90sXXEGdcikapMfPo5bUh/view?usp=drive_link" target="_blank">Activity 2.1</a>
+      <a href="https://drive.google.com/file/d/17QSZl80_3WyfY7mZkok2dr3RpMOX0dRR/view?usp=drive_link" target="_blank">Activity 2.2</a>
+      <a href="https://drive.google.com/file/d/12AdwCdTy_1Y2ScshmabmE0qRfslgoPJF/view?usp=drive_link" target="_blank">Activity 3.1</a>
+      <a href="https://drive.google.com/file/d/1fjlWkcDIDVxFtuYEJRCpYgI3IEeQ_PTa/view?usp=drive_link" target="_blank">Activity 3.2</a>
+      <a href="https://drive.google.com/file/d/1G8o87dExALUSu51-bzjdbkB0xIJqJQSh/view?usp=drive_link" target="_blank">Activity 4</a>
+      <a href="https://drive.google.com/file/d/1tHlPBSV0H9v1k-arlKV225vvv0ocY_Ay/view?usp=drive_link" target="_blank">Activity 5</a>
+    </div>
+
+    <div class="list" id="quizzes">
+      <a href="https://drive.google.com/file/d/1mkhH6rClDBQ2ZiISNXvbllp_IaKjIcht/view?usp=drive_link" target="_blank">Quiz 1</a>
+      <a href="https://drive.google.com/file/d/1R55ANcv7ZC5XSSsZug9Uci_F_OYmAvsO/view?usp=drive_link" target="_blank">Quiz 2</a>
+    </div>
+
+    <div class="list" id="exam">
+      <a href="https://drive.google.com/file/d/1ITAht4omt6YCa0iHquI4sFMNomyG9-zo/view?usp=drive_link" target="_blank">Midterm Exam</a>
+      <a href="final.html" target="_blank">Final Exam</a>
+    </div>
+  </main>
+
+<!-- Particles.js background -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+<script>
+  particlesJS("particles-js", {
+    particles: {
+      number: { value: 60, density: { enable: true, value_area: 800 } },
+      color: { value: "#555555" },
+      shape: { type: "circle" },
+      opacity: { value: 0.6 },
+      size: { value: 4, random: true },
+      line_linked: {
+        enable: true,
+        distance: 150,
+        color: "#999999",
+        opacity: 0.4,
+        width: 1
+      },
+      move: { enable: true, speed: 2 }
+    },
+    interactivity: {
+      detect_on: "window",
+      events: {
+        onhover: { enable: false, mode: "grab" },
+        onclick: { enable: false, mode: "push" },
+        resize: true
+      }
+    },
+    retina_detect: true
+  });
+</script>
+
+<script>
+  function openList(id, btn) {
+    const wasOpen = document.getElementById(id).classList.contains('show');
+    document.querySelectorAll('.list').forEach(el => el.classList.remove('show'));
+    document.querySelectorAll('button').forEach(el => el.classList.remove('active'));
+    if (!wasOpen) {
+      document.getElementById(id).classList.add('show');
+      btn.classList.add('active');
+    }
+  }
+</script>
+
+</body>
+</html>
