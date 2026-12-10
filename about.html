@@ -27,7 +27,8 @@
    z-index: -1;
   }
   /* The rectangle folder */
-  .folder { position:relative; z-index:1; width:100%; max-width:800px; min-height:500px;
+  .folder { 
+            position:relative; z-index:1; width:100%; max-width:800px; min-height:500px;
             background:var(--card); border-radius:20px; box-shadow:0 20px 60px rgba(65,111,244,.18);
             padding:56px 32px; text-align:center; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
             display:flex; flex-direction:column; align-items:center; justify-content:center; }
@@ -35,8 +36,8 @@
   h1 { margin:0 0 28px; font-size:clamp(1.8rem, 5vw, 2.6rem); font-weight:700;
        font-family:"Ink Free", cursive; }
 
-  /* Tabs and activity links share one card style */
-  .tabs, .activities { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  
+  .tabs, .activities { display:grid; grid-template-columns:repeat(auto-fit, minmax(100px, 1fr));
                        gap:16px; width:100%; }
   .activities { list-style:none; padding:0; margin:0; }
 
@@ -75,6 +76,7 @@
       <button onclick="openList('activity', this)">Activities</button>
       <button onclick="openList('quizzes', this)">Quizzes</button>
       <button onclick="openList('exam', this)">Examination</button>
+      <button onclick="openList('project', this)">Projects</button>
     </div>
 
     <div class="list" id="activity">
@@ -95,6 +97,10 @@
     <div class="list" id="exam">
       <a href="https://drive.google.com/file/d/1ITAht4omt6YCa0iHquI4sFMNomyG9-zo/view?usp=drive_link" target="_blank">Midterm Exam</a>
       <a href="Final Exam" target="_blank">Final Exam</a>
+    </div>
+
+    <div class="list" id="project">
+      <a href="https://drive.google.com/file/d/1BeWTbw5YNUel24FThv19RMm-psQ42lG3/view?usp=drive_link" target="_blank">Final Project</a>
     </div>
   </main>
 
